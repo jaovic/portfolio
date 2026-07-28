@@ -82,17 +82,21 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* RIGHT — photo */}
-          <div className="relative mx-auto lg:mx-0 w-[260px] sm:w-[300px]">
-            <div className="absolute inset-0 translate-x-4 translate-y-4 border border-accent/50 rounded-xl" />
-            <div className="relative aspect-[3/4] rounded-xl overflow-hidden border border-border bg-surface">
+          {/* RIGHT — photo (transparent cutout, floating) */}
+          <div className="relative mx-auto lg:mx-0 w-[300px] sm:w-[360px]">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-6 bottom-4 top-10 rounded-[40%] blur-3xl"
+              style={{ background: "var(--accent-soft)" }}
+            />
+            <div className="relative aspect-[2/3] w-full">
               <Image
-                src="/foto-perfil.jpg"
+                src="/foto-perfil.png"
                 alt={t(ui.hero.photo_alt)}
                 fill
                 priority
-                sizes="300px"
-                className="object-cover"
+                sizes="360px"
+                className="object-contain object-bottom [filter:drop-shadow(0_20px_40px_rgba(0,0,0,0.45))]"
               />
             </div>
           </div>
@@ -102,7 +106,7 @@ export default function Hero() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border rounded-xl overflow-hidden mt-16">
           {metrics.map((m) => (
             <div key={m.value} className="bg-surface px-5 py-6">
-              <div className="mono text-2xl md:text-3xl font-bold text-accent">
+              <div className="mono text-2xl font-bold text-accent leading-tight min-h-14 flex items-start">
                 {m.value}
               </div>
               <div className="text-sm text-muted mt-1">{t(m.label)}</div>

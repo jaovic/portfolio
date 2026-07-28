@@ -5,7 +5,7 @@ import { useT } from "@/lib/i18n";
 import Section from "./Section";
 import Reveal from "./Reveal";
 
-const focus = ["Payments", "iGaming", "Security · LGPD", "Bug bounty · CTF", "Scrum / Kanban"];
+const focus = ["Payments", "iGaming", "Security · LGPD", "Bug bounty · CTF"];
 
 export default function About() {
   const t = useT();

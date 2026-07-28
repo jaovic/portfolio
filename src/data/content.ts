@@ -305,10 +305,12 @@ export const caseStudies: {
       pt: [
         "Roteamento de queries entre Pinot, Databricks e MySQL conforme o caso de uso.",
         "Pré-agregação de métricas para consultas mais baratas e rápidas.",
+        "Escolha do backend por latência e custo, sem alterar o consumidor dos dados.",
       ],
       en: [
         "Query routing across Pinot, Databricks and MySQL depending on the use case.",
         "Metric pre-aggregation for cheaper, faster queries.",
+        "Backend chosen by latency and cost, transparent to the data consumer.",
       ],
     },
     stack: ["Apache Pinot", "Databricks", "MySQL"],
@@ -318,21 +320,39 @@ export const caseStudies: {
 /* -------------------------------------------------------------------- REPOS */
 export const repos: { name: string; desc: L; url: string; tags: string[] }[] = [
   {
-    name: "portfolio",
+    name: "homelab",
     desc: {
-      pt: "Este site — Next.js, React 19 e Tailwind v4, bilíngue e dark-first.",
-      en: "This site — Next.js, React 19 and Tailwind v4, bilingual and dark-first.",
+      pt: "Homelab self-hosted gerenciado como código: Proxmox + Docker, reverse proxy, observabilidade e apps.",
+      en: "Self-hosted homelab managed as code: Proxmox + Docker, reverse proxy, observability and apps.",
     },
-    url: "https://github.com/jaovic/portfolio",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
+    url: "https://github.com/jaovic/homelab",
+    tags: ["Proxmox", "Docker", "IaC"],
   },
   {
-    name: "jaovic",
+    name: "Blog-API-Go-Keycloak",
     desc: {
-      pt: "Projetos pessoais e experimentos públicos no meu GitHub.",
-      en: "Personal projects and public experiments on my GitHub.",
+      pt: "API REST em Go para blog multi-autor, com autenticação e autorização OIDC via Keycloak.",
+      en: "Go REST API for a multi-author blog, with OIDC authentication and authorization via Keycloak.",
     },
-    url: "https://github.com/jaovic?tab=repositories",
-    tags: ["Open source"],
+    url: "https://github.com/jaovic/Blog-API-Go-Keycloak",
+    tags: ["Go", "Keycloak", "OIDC"],
+  },
+  {
+    name: "Bank-transactions",
+    desc: {
+      pt: "Simulação de banco em microserviços — depósitos e transferências entre clientes via Apache Kafka.",
+      en: "Microservices bank simulation — deposits and transfers between customers via Apache Kafka.",
+    },
+    url: "https://github.com/jaovic/Bank-transactions",
+    tags: ["Kafka", "Microservices", "Node.js"],
+  },
+  {
+    name: "Nest-best-practices",
+    desc: {
+      pt: "CRUD em NestJS aplicando boas práticas de arquitetura limpa e organização de código.",
+      en: "NestJS CRUD applying clean-architecture best practices and code organization.",
+    },
+    url: "https://github.com/jaovic/Nest-best-practices-and-architectures",
+    tags: ["NestJS", "Prisma", "TypeScript"],
   },
 ];
