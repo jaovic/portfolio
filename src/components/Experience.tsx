@@ -1,62 +1,63 @@
 "use client";
 
-import { experience, ui } from "@/data/content";
+import { earlierCareer, experience, ui } from "@/data/content";
 import { useT } from "@/lib/i18n";
-import Section from "./Section";
 import Reveal from "./Reveal";
+import Section from "./Section";
 
 export default function Experience() {
   const t = useT();
-
   return (
-    <Section
-      id="experience"
-      index="03"
-      label={t(ui.nav.experience)}
-      title={t(ui.sections.experience)}
-    >
-      <div className="relative">
-        {/* timeline spine */}
-        <div className="absolute left-0 md:left-2 top-2 bottom-2 w-px bg-border" />
-
-        <div className="space-y-10">
-          {experience.map((job, i) => (
-            <Reveal key={job.company} delay={i * 60}>
-              <div className="relative pl-8 md:pl-12">
-                <span className="absolute left-0 md:left-2 top-1.5 -translate-x-1/2 w-3 h-3 rounded-full bg-accent ring-4 ring-[color:var(--bg)]" />
-
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
-                  <h3 className="text-xl font-semibold">
-                    {t(job.role)}
-                    <span className="text-accent"> · {job.company}</span>
-                  </h3>
-                  <span className="mono text-sm text-faint whitespace-nowrap">
-                    {t(job.period)}
-                  </span>
+    <Section id="experience" label={t(ui.nav.experience)} title={t(ui.sections.experience)}>
+      <ol className="relative border-l border-border ml-1.5 space-y-12">
+        {experience.map((job, i) => (
+          <li key={job.company} className="relative pl-8 md:pl-10">
+            <span
+              className={`absolute -left-[7px] top-1.5 h-3 w-3 rounded-full border-2 ${
+                i === 0 ? "bg-accent border-accent" : "bg-bg border-[color:var(--border-strong)]"
+              }`}
+            />
+            <Reveal>
+              <div className="grid md:grid-cols-[220px_1fr] gap-2 md:gap-10">
+                <div>
+                  <p className="mono text-sm text-muted">{t(job.period)}</p>
+                  <p className="text-sm text-faint mt-1">{t(job.location)}</p>
                 </div>
-                <p className="mono text-xs text-faint mb-4">{t(job.location)}</p>
-
-                <ul className="space-y-2 mb-4">
-                  {t(job.bullets).map((b, j) => (
-                    <li key={j} className="flex gap-3 text-muted leading-relaxed">
-                      <span className="text-accent mono mt-1 text-xs">▹</span>
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-2">
-                  {job.stack.map((s) => (
-                    <span key={s} className="tag">
-                      {s}
-                    </span>
-                  ))}
+                <div>
+                  <h3 className="text-xl font-semibold tracking-tight">
+                    {t(job.role)} <span className="text-accent">·</span> {job.company}
+                  </h3>
+                  {job.note && <p className="mt-1.5 text-sm text-faint italic">{t(job.note)}</p>}
+                  <ul className="mt-4 space-y-2.5 text-muted leading-relaxed">
+                    {t(job.bullets).map((b, j) => (
+                      <li key={j} className="flex gap-3">
+                        <span className="mt-[0.7rem] h-1 w-1 rounded-full bg-faint shrink-0" />
+                        <span>{b}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {job.stack.map((s) => (
+                      <span key={s} className="tag">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </Reveal>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+        <li className="relative pl-8 md:pl-10">
+          <span className="absolute -left-[5px] top-1.5 h-2 w-2 rounded-full bg-faint" />
+          <Reveal>
+            <div className="grid md:grid-cols-[220px_1fr] gap-2 md:gap-10">
+              <p className="mono text-sm text-faint">{t(ui.labels.before)}</p>
+              <p className="text-faint leading-relaxed">{t(earlierCareer)}</p>
+            </div>
+          </Reveal>
+        </li>
+      </ol>
     </Section>
   );
 }

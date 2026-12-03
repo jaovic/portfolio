@@ -1,43 +1,33 @@
 "use client";
 
-import { about, ui } from "@/data/content";
+import { ShieldCheck } from "lucide-react";
+import { profile, ui } from "@/data/content";
 import { useT } from "@/lib/i18n";
-import Section from "./Section";
 import Reveal from "./Reveal";
-
-const focus = ["Payments", "iGaming", "Security · LGPD", "Bug bounty · CTF"];
 
 export default function About() {
   const t = useT();
-  const paragraphs = t(about);
+  const [lead, ...rest] = t(profile.summary);
 
   return (
-    <Section id="about" index="01" label={t(ui.sections.about)} title={t(ui.sections.about)}>
-      <div className="grid grid-cols-1 md:grid-cols-[1.6fr_1fr] gap-12">
-        <Reveal className="space-y-5 text-muted text-lg leading-relaxed">
-          {paragraphs.map((p, i) => (
-            <p key={i} className={i === 0 ? "text-fg" : ""}>
-              {p}
-            </p>
-          ))}
+    <section id="about" className="max-w-6xl mx-auto px-6 py-16 md:py-20 scroll-mt-20">
+      <div className="grid md:grid-cols-[200px_1fr] gap-6 md:gap-12">
+        <Reveal>
+          <p className="eyebrow">{t(ui.sections.about)}</p>
         </Reveal>
-
-        <Reveal delay={120}>
-          <div className="card p-6">
-            <p className="mono text-xs text-faint uppercase tracking-widest mb-4">
-              focus
-            </p>
-            <ul className="space-y-3">
-              {focus.map((f) => (
-                <li key={f} className="flex items-center gap-3 text-fg">
-                  <span className="text-accent mono">→</span>
-                  {f}
-                </li>
-              ))}
-            </ul>
+        <Reveal delay={80}>
+          <p className="text-2xl md:text-3xl leading-snug font-medium tracking-tight">{lead}</p>
+          <div className="mt-6 space-y-4 text-muted text-lg leading-relaxed max-w-3xl">
+            {rest.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
+          <p className="mt-6 inline-flex items-center gap-2 text-sm text-faint">
+            <ShieldCheck size={15} className="text-accent" />
+            LGPD · Bug bounty · CTF
+          </p>
         </Reveal>
       </div>
-    </Section>
+    </section>
   );
 }

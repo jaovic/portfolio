@@ -1,32 +1,46 @@
 "use client";
 
-import { expertise, ui } from "@/data/content";
+import { Gauge, Layers, Lock, Radio, Repeat, ShieldCheck, Webhook } from "lucide-react";
+import { expertise, ui, type IconName } from "@/data/content";
 import { useT } from "@/lib/i18n";
-import Section from "./Section";
 import Reveal from "./Reveal";
+import Section from "./Section";
+import Spotlight from "./Spotlight";
+
+const icons: Record<IconName, typeof Gauge> = {
+  repeat: Repeat,
+  lock: Lock,
+  webhook: Webhook,
+  layers: Layers,
+  gauge: Gauge,
+  radio: Radio,
+  shield: ShieldCheck,
+};
+
+// Bento layout: first two cards are wide on desktop
+const spans = ["md:col-span-2", "", "", "", "", "md:col-span-2"];
 
 export default function Expertise() {
   const t = useT();
-
   return (
-    <Section
-      id="expertise"
-      index="02"
-      label={t(ui.nav.expertise)}
-      title={t(ui.sections.expertise)}
-    >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {expertise.map((e, i) => (
-          <Reveal key={i} delay={(i % 3) * 80}>
-            <div className="card p-6 h-full">
-              <div className="mono text-xs text-faint mb-3">
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <h3 className="font-semibold text-lg mb-2">{t(e.title)}</h3>
-              <p className="text-muted text-sm leading-relaxed">{t(e.desc)}</p>
-            </div>
-          </Reveal>
-        ))}
+    <Section id="expertise" label={t(ui.nav.expertise)} title={t(ui.sections.expertise)}>
+      <div className="grid md:grid-cols-4 gap-4">
+        {expertise.map((e, i) => {
+          const Icon = icons[e.icon];
+          return (
+            <Reveal key={i} delay={i * 60} className={spans[i]}>
+              <Spotlight className="h-full p-6 md:p-7">
+                <div className="relative">
+                  <span className="inline-grid place-items-center h-10 w-10 rounded-xl bg-accent-soft text-accent border border-[color:var(--border)]">
+                    <Icon size={19} />
+                  </span>
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight">{t(e.title)}</h3>
+                  <p className="mt-2 text-muted leading-relaxed">{t(e.desc)}</p>
+                </div>
+              </Spotlight>
+            </Reveal>
+          );
+        })}
       </div>
     </Section>
   );

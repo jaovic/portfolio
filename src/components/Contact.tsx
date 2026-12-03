@@ -1,72 +1,87 @@
 "use client";
 
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
-import { ui, EMAIL, GITHUB_URL, LINKEDIN_URL } from "@/data/content";
+import { useState } from "react";
+import { Check, Copy, Download, Mail } from "lucide-react";
+import { CV_URL, EMAIL, LINKEDIN_URL, PHONE_DISPLAY, WHATSAPP_URL, ui } from "@/data/content";
 import { useT } from "@/lib/i18n";
+import { LinkedinIcon, WhatsappIcon } from "./Icons";
 import Reveal from "./Reveal";
 
 export default function Contact() {
   const t = useT();
+  const [copied, setCopied] = useState(false);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      /* clipboard unavailable: ignore */
+    }
+  };
+
+  const row =
+    "card group flex items-center gap-4 p-5 hover:border-[color:var(--border-strong)]";
 
   return (
     <section id="contact" className="max-w-6xl mx-auto px-6 py-20 md:py-28 scroll-mt-20">
       <Reveal>
-        <div className="flex items-baseline gap-4 mb-3">
-          <span className="mono text-sm text-faint">05</span>
-          <span className="section-label">{t(ui.nav.contact)}</span>
-          <span className="flex-1 h-px bg-border" />
-        </div>
-      </Reveal>
-
-      <Reveal>
-        <div className="card p-8 md:p-14 text-center relative overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full blur-3xl"
-            style={{ background: "var(--accent-soft)" }}
-          />
-          <div className="relative">
-            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-5">
-              {t(ui.sections.contact)}
-            </h2>
-            <p className="text-muted text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
-              {t(ui.contact.body)}
-            </p>
-
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group inline-flex items-center gap-2 bg-accent text-[color:var(--accent-fg)] font-medium px-7 py-3.5 rounded-lg hover:opacity-90 transition mb-8"
-            >
-              <Mail size={18} />
-              {t(ui.contact.email)}
-              <ArrowUpRight size={18} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-
-            <div className="flex items-center justify-center gap-3">
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="p-3 rounded-lg border border-border text-muted hover:text-fg hover:border-faint transition"
-              >
-                <Github size={18} />
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-8 md:p-14">
+          <div className="hero-glow opacity-80" />
+          <div className="relative grid lg:grid-cols-[1.1fr_1fr] gap-10 lg:gap-14 items-start">
+            <div>
+              <p className="eyebrow">{t(ui.sections.contact)}</p>
+              <h2 className="mt-4 text-3xl md:text-[2.6rem] leading-[1.1] font-semibold tracking-tight">
+                {t(ui.contact.title)}
+              </h2>
+              <p className="mt-5 text-muted text-lg leading-relaxed">{t(ui.contact.body)}</p>
+              <a href={t(CV_URL)} download className="btn btn-primary mt-8">
+                <Download size={16} />
+                {t(ui.hero.cta_cv)}
               </a>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="p-3 rounded-lg border border-border text-muted hover:text-fg hover:border-faint transition"
-              >
-                <Linkedin size={18} />
+            </div>
+
+            <div className="space-y-3">
+              <div className={row}>
+                <span className="grid place-items-center h-10 w-10 rounded-xl bg-accent-soft text-accent">
+                  <Mail size={18} />
+                </span>
+                <a href={`mailto:${EMAIL}`} className="flex-1 min-w-0">
+                  <p className="text-xs text-faint">E-mail</p>
+                  <p className="truncate hover:text-accent transition-colors">{EMAIL}</p>
+                </a>
+                <button
+                  onClick={copy}
+                  aria-label={t(ui.labels.copy)}
+                  title={t(ui.labels.copy)}
+                  className="h-9 w-9 grid place-items-center rounded-lg border border-border text-muted hover:text-fg transition-colors"
+                >
+                  {copied ? <Check size={15} className="text-accent" /> : <Copy size={15} />}
+                </button>
+              </div>
+              {copied && <p className="text-xs text-accent pl-1">{t(ui.labels.copied)}</p>}
+
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className={row}>
+                <span className="grid place-items-center h-10 w-10 rounded-xl bg-accent-soft text-accent">
+                  <WhatsappIcon size={18} />
+                </span>
+                <div>
+                  <p className="text-xs text-faint">WhatsApp</p>
+                  <p className="group-hover:text-accent transition-colors">{PHONE_DISPLAY}</p>
+                </div>
               </a>
-              <a
-                href={`mailto:${EMAIL}`}
-                aria-label="Email"
-                className="p-3 rounded-lg border border-border text-muted hover:text-fg hover:border-faint transition"
-              >
-                <Mail size={18} />
+
+              <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className={row}>
+                <span className="grid place-items-center h-10 w-10 rounded-xl bg-accent-soft text-accent">
+                  <LinkedinIcon size={17} />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-xs text-faint">LinkedIn</p>
+                  <p className="truncate group-hover:text-accent transition-colors">
+                    in/joao-victor-martins-silva
+                  </p>
+                </div>
               </a>
             </div>
           </div>
