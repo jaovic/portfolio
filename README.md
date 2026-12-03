@@ -1,8 +1,8 @@
-# Portfolio — João Vitor
+# Portfolio — João Victor Martins
 
 Portfólio pessoal focado em posicionamento de **engenheiro back-end de sistemas de alta escala** (pagamentos, plataformas financeiras, arquiteturas multi-tenant).
 
-Single-page, bilíngue (PT/EN), dark-first com estética "engineering".
+Single-page, bilíngue (PT/EN), dark-first, com CV em PDF para download.
 
 ## Stack
 
@@ -32,14 +32,19 @@ npm run start
 
 ```
 src/
-  app/          # layout, page, providers, globals
-  components/   # Nav, Hero, About, Expertise, Experience, Work, Contact, Footer
+  app/          # layout, page, providers, globals; /cv e /cv/en (CV para impressão)
+  components/   # Nav, Hero, About, Expertise, Work, Experience, Stack, Credentials, Repos, Contact, Footer, CvDocument
   data/         # content.ts — todo o conteúdo bilíngue em um só lugar
   lib/          # i18n e theme (providers + hooks)
+public/         # cv-joao-victor-martins.pdf / -en.pdf
 ```
 
-Para editar o conteúdo (experiência, case studies, métricas), basta mexer em [`src/data/content.ts`](src/data/content.ts).
+## Atualizando o CV em PDF
 
-## Deploy
+O CV é gerado a partir de `src/data/content.ts`. Depois de editar o conteúdo, com `npm run dev` rodando:
 
-Otimizado para [Vercel](https://vercel.com) — importar o repositório e fazer deploy, sem configuração extra.
+```powershell
+$edge = "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+& $edge --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\public\cv-joao-victor-martins.pdf" http://localhost:3000/cv
+& $edge --headless=new --no-pdf-header-footer --print-to-pdf="$PWD\public\cv-joao-victor-martins-en.pdf" http://localhost:3000/cv/en
+```
