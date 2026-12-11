@@ -7,12 +7,23 @@ import { themeScript } from "@/lib/theme";
 const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
-const title = "João Victor Martins — Back-end Engineer · Fintech & Pagamentos";
+const title = "João Victor Martins · Desenvolvedor Back-end · Pagamentos";
 const description =
-  "Engenheiro de software back-end especializado em pagamentos, carteiras digitais, KYC e plataformas multi-tenant. PHP/Laravel, Go, Node.js, Kafka, Redis e AWS. Disponível para novas oportunidades.";
+  "Desenvolvedor back-end desde 2022 em sistemas que movimentam dinheiro: transações PIX e TED, cobrança por boleto, checkout e carteira digital. Disponível para novas oportunidades.";
+
+/**
+ * Endereço público do site. Na Vercel vem do domínio de produção do projeto
+ * (muda sozinho quando um domínio próprio for ligado). Pode ser sobrescrito
+ * com NEXT_PUBLIC_SITE_URL.
+ */
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jaovic.dev"),
+  metadataBase: new URL(siteUrl),
   title,
   description,
   keywords: [
@@ -35,11 +46,12 @@ export const metadata: Metadata = {
   openGraph: {
     title,
     description,
-    url: "https://jaovic.dev",
+    url: "/",
     siteName: "João Victor Martins",
     type: "profile",
     locale: "pt_BR",
   },
+  alternates: { canonical: "/" },
   twitter: { card: "summary_large_image", title, description },
 };
 

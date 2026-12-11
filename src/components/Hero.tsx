@@ -4,7 +4,6 @@ import { ArrowRight, Download, MapPin } from "lucide-react";
 import { CV_URL, GITHUB_URL, LINKEDIN_URL, NAME, metrics, profile, ui } from "@/data/content";
 import { useT } from "@/lib/i18n";
 import { GithubIcon, LinkedinIcon } from "./Icons";
-import Reveal from "./Reveal";
 
 export default function Hero() {
   const t = useT();
@@ -15,7 +14,7 @@ export default function Hero() {
       <div className="hero-dots" />
 
       <div className="relative max-w-6xl mx-auto px-6 pt-36 md:pt-44 pb-20 md:pb-24">
-        <Reveal>
+        <div className="fade-in">
           <a
             href="#contact"
             className="inline-flex items-center gap-2.5 rounded-full border border-[color:var(--border-strong)] bg-surface/70 backdrop-blur px-3.5 py-1.5 text-sm text-muted hover:text-fg transition-colors"
@@ -24,24 +23,24 @@ export default function Hero() {
             {t(ui.hero.available)}
             <ArrowRight size={14} />
           </a>
-        </Reveal>
+        </div>
 
-        <Reveal delay={80}>
+        <div className="fade-in" style={{ animationDelay: "80ms" }}>
           <p className="mt-8 mono text-sm text-muted">
             {NAME} · {t(profile.role)}
           </p>
           <h1 className="mt-4 text-[2.6rem] leading-[1.05] sm:text-6xl md:text-7xl font-semibold tracking-[-0.035em] max-w-4xl gradient-text">
             {t(profile.headline)}
           </h1>
-        </Reveal>
+        </div>
 
-        <Reveal delay={160}>
+        <div className="fade-in" style={{ animationDelay: "160ms" }}>
           <p className="mt-6 text-lg md:text-xl text-muted leading-relaxed max-w-2xl">
             {t(profile.tagline)}
           </p>
-        </Reveal>
+        </div>
 
-        <Reveal delay={240}>
+        <div className="fade-in" style={{ animationDelay: "240ms" }}>
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a href="#contact" className="btn btn-primary">
               {t(ui.hero.cta_contact)}
@@ -62,9 +61,9 @@ export default function Hero() {
               {t(profile.location)}
             </span>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={320}>
+        <div className="fade-in" style={{ animationDelay: "320ms" }}>
           <dl className="mt-16 md:mt-20 grid grid-cols-2 md:grid-cols-4 rounded-2xl border border-border bg-surface/60 backdrop-blur overflow-hidden">
             {metrics.map((m, i) => (
               <div
@@ -78,7 +77,7 @@ export default function Hero() {
               </div>
             ))}
           </dl>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
