@@ -16,8 +16,8 @@ export const CV_URL: L = {
 
 export const profile = {
   role: {
-    pt: "Engenheiro de Software Back-end",
-    en: "Back-end Software Engineer",
+    pt: "Desenvolvedor Back-end",
+    en: "Back-end Developer",
   },
   focus: {
     pt: "Fintech · Pagamentos · iGaming",
@@ -25,23 +25,23 @@ export const profile = {
   },
   location: { pt: "Belo Horizonte, MG · Brasil", en: "Belo Horizonte, Brazil" },
   headline: {
-    pt: "Construo o back-end onde dinheiro não pode sumir.",
-    en: "I build the back-end where money can't go missing.",
+    pt: "Back-end para sistemas que movimentam dinheiro.",
+    en: "Back-end for systems that move money.",
   },
   tagline: {
-    pt: "Carteiras digitais, depósitos, saques, KYC e integrações com PSPs — sistemas multi-tenant que continuam corretos sob concorrência, retries e alta volumetria.",
-    en: "Digital wallets, deposits, withdrawals, KYC and PSP integrations — multi-tenant systems that stay correct under concurrency, retries and heavy load.",
+    pt: "Desde 2022 trabalho com transações bancárias, cobrança, checkout e carteira digital: sistemas em que um pedido processado duas vezes vira saldo errado para alguém.",
+    en: "Since 2022 I've worked on bank transactions, billing, checkout and digital wallets: systems where a request processed twice becomes someone's wrong balance.",
   },
   summary: {
     pt: [
-      "Sou desenvolvedor back-end especializado em sistemas de alta criticidade: pagamentos, plataformas financeiras e arquiteturas multi-tenant que precisam se manter seguras, resilientes e consistentes.",
-      "Meu dia a dia é resolver os problemas que só aparecem em produção — race conditions, atomicidade, idempotência, consistência transacional e processamento assíncrono — com PHP/Laravel, Go, Node.js, Redis, Kafka, MySQL, DynamoDB e AWS.",
-      "Venho de uma base full stack (Nest, Vue/Nuxt, React/Next), o que me dá visão de ponta a ponta: da modelagem de dados à entrega ao usuário. Tenho interesse ativo em segurança da informação e LGPD, com participação em bug bounty e CTFs.",
+      "Sou desenvolvedor back-end e passei os últimos anos em sistemas que lidam com dinheiro.",
+      "Comecei na QESH, validando e compensando transações PIX e TED em Node.js e TypeScript. Depois trabalhei na cobrança por boleto e no débito automático da Bem Protege, no checkout de pagamento da Pratique Fitness e, por último, na carteira digital de uma plataforma de iGaming usada por dezenas de operadoras, em PHP/Laravel e Go.",
+      "O problema que mais aparece nesse tipo de sistema é o mesmo: garantir que um depósito ou saque não seja processado duas vezes e que dois pedidos ao mesmo tempo não deixem o saldo errado. Também trabalho no front-end quando o projeto pede, e me interesso por segurança da informação e LGPD.",
     ],
     en: [
-      "I'm a back-end developer specialized in high-criticality systems: payments, financial platforms and multi-tenant architectures that have to stay secure, resilient and consistent.",
-      "My day-to-day is solving the problems that only show up in production — race conditions, atomicity, idempotency, transactional consistency and async processing — with PHP/Laravel, Go, Node.js, Redis, Kafka, MySQL, DynamoDB and AWS.",
-      "I come from a full-stack background (Nest, Vue/Nuxt, React/Next), which gives me end-to-end perspective: from data modeling to user delivery. I'm actively into information security and LGPD compliance, taking part in bug bounty programs and CTFs.",
+      "I'm a back-end developer and I've spent the last few years on systems that handle money.",
+      "I started at QESH, validating and clearing PIX and TED bank transfers in Node.js and TypeScript. Then I worked on boleto billing and automatic debit at Bem Protege, on the payment checkout at Pratique Fitness and, most recently, on the digital wallet of an iGaming platform used by dozens of operators, in PHP/Laravel and Go.",
+      "The problem that keeps coming up in these systems is the same: making sure a deposit or withdrawal is never processed twice and that two simultaneous requests don't leave a wrong balance. I also work on the front-end when a project needs it, and I'm interested in information security and LGPD (Brazil's data protection law).",
     ],
   },
 };
@@ -91,12 +91,12 @@ export const ui = {
   },
   contact: {
     title: {
-      pt: "Procurando alguém para o seu back-end financeiro?",
-      en: "Looking for someone for your financial back-end?",
+      pt: "Tem uma vaga de back-end?",
+      en: "Hiring for a back-end role?",
     },
     body: {
-      pt: "Estou disponível para posições de back-end remotas, híbridas ou presenciais em BH. Respondo rápido por e-mail ou WhatsApp.",
-      en: "I'm available for back-end roles, remote, hybrid or on-site in Belo Horizonte. I reply fast by email or WhatsApp.",
+      pt: "Estou disponível para vagas remotas, híbridas ou presenciais em Belo Horizonte. Pode me chamar por e-mail ou WhatsApp.",
+      en: "I'm available for remote roles, or hybrid and on-site in Belo Horizonte. Reach me by email or WhatsApp.",
     },
   },
   footer: {
@@ -115,15 +115,15 @@ export const metrics: { value: L; label: L }[] = [
   },
   {
     value: { pt: "Dezenas", en: "Dozens" },
-    label: { pt: "de operadoras em uma plataforma multi-tenant", en: "of operators on one multi-tenant platform" },
+    label: { pt: "de operadoras usando a mesma plataforma de iGaming", en: "of operators on the same iGaming platform" },
   },
   {
     value: { pt: "100 mil+", en: "100k+" },
-    label: { pt: "boletos em carteira de cobrança", en: "bank slips in a collections system" },
+    label: { pt: "boletos na carteira de cobrança da Bem Protege", en: "boletos in Bem Protege's billing portfolio" },
   },
   {
-    value: { pt: "PIX · TED", en: "PIX · TED" },
-    label: { pt: "e PSPs integrados em fluxos financeiros", en: "and PSPs integrated into money flows" },
+    value: { pt: "PIX e TED", en: "PIX & TED" },
+    label: { pt: "transações validadas e compensadas na QESH", en: "transfers validated and cleared at QESH" },
   },
 ];
 
@@ -142,48 +142,48 @@ export const expertise: { icon: IconName; title: L; desc: L }[] = [
     icon: "repeat",
     title: { pt: "Idempotência", en: "Idempotency" },
     desc: {
-      pt: "Fluxos financeiros que nunca cobram ou creditam duas vezes — mesmo com retries, timeouts e falhas parciais.",
-      en: "Money flows that never charge or credit twice — even with retries, timeouts and partial failures.",
+      pt: "Depósitos e saques que não são creditados ou debitados duas vezes, mesmo quando o cliente repete o pedido ou o provedor de pagamento demora a responder.",
+      en: "Deposits and withdrawals that are never credited or debited twice, even when the customer retries or the payment provider is slow to answer.",
     },
   },
   {
     icon: "lock",
     title: { pt: "Concorrência & atomicidade", en: "Concurrency & atomicity" },
     desc: {
-      pt: "Race conditions resolvidas com locks, transações e desenho de estado corretos sob alta volumetria.",
-      en: "Race conditions solved with proper locking, transactions and state design under heavy load.",
+      pt: "Pedidos simultâneos sobre o mesmo saldo tratados com transações e locks no banco, para que o valor final esteja sempre certo.",
+      en: "Simultaneous requests on the same balance handled with database transactions and locks, so the final amount is always right.",
     },
   },
   {
     icon: "webhook",
     title: { pt: "Webhooks confiáveis", en: "Reliable webhooks" },
     desc: {
-      pt: "Outbox, backoff, deduplicação e assinatura HMAC-SHA256 para entrega idempotente.",
-      en: "Outbox, backoff, deduplication and HMAC-SHA256 signing for idempotent delivery.",
+      pt: "Avisos para os sistemas das operadoras que chegam uma vez só, mesmo com falhas no caminho: padrão outbox, novas tentativas com intervalo crescente e assinatura HMAC.",
+      en: "Notifications to operators' systems that arrive exactly once, even when something fails along the way: outbox pattern, retries with growing intervals and HMAC signing.",
     },
   },
   {
     icon: "layers",
     title: { pt: "Multi-tenant", en: "Multi-tenant" },
     desc: {
-      pt: "Configuração por tenant e provedores plugáveis via registry + factory, sem mudar o fluxo.",
-      en: "Per-tenant configuration and pluggable providers via registry + factory, without changing the flow.",
+      pt: "Cada operadora com suas regras e seu provedor de verificação, sem duplicar o fluxo principal para cada uma.",
+      en: "Each operator with its own rules and verification provider, without duplicating the main flow for each one.",
     },
   },
   {
     icon: "gauge",
     title: { pt: "Analytics rápido", en: "Fast analytics" },
     desc: {
-      pt: "Roteamento de queries entre Apache Pinot, Databricks e MySQL e pré-agregação para dashboards.",
-      en: "Query routing across Apache Pinot, Databricks and MySQL, plus pre-aggregation for dashboards.",
+      pt: "Dashboards mais rápidos escolhendo a base certa para cada consulta (Apache Pinot, Databricks ou MySQL) e deixando métricas pré-calculadas.",
+      en: "Faster dashboards by picking the right store for each query (Apache Pinot, Databricks or MySQL) and keeping metrics pre-computed.",
     },
   },
   {
     icon: "radio",
     title: { pt: "Mensageria & async", en: "Messaging & async" },
     desc: {
-      pt: "Kafka, SQS e Lambda para desacoplar serviços e absorver picos de processamento.",
-      en: "Kafka, SQS and Lambda to decouple services and absorb processing spikes.",
+      pt: "Processamento em fila para aguentar picos: Kafka na plataforma de iGaming e SQS com Lambda nas multi-cotações da Bem Protege.",
+      en: "Queue-based processing to handle spikes: Kafka on the iGaming platform, and SQS with Lambda for Bem Protege's multi-quote engine.",
     },
   },
 ];
@@ -203,19 +203,19 @@ export const caseStudies: {
       en: "Digital wallet & withdrawals at high concurrency",
     },
     problem: {
-      pt: "Plataforma B2B de iGaming com dezenas de operadoras movimentando dinheiro ao mesmo tempo: qualquer race condition vira saldo errado.",
-      en: "A B2B iGaming platform with dozens of operators moving money at once: any race condition becomes a wrong balance.",
+      pt: "Dezenas de operadoras movimentando dinheiro na mesma plataforma ao mesmo tempo. Se dois pedidos chegam juntos ou um pedido é repetido, o saldo do jogador pode ficar errado.",
+      en: "Dozens of operators moving money on the same platform at the same time. If two requests arrive together or one is retried, a player's balance can end up wrong.",
     },
     solution: {
       pt: [
-        "Idempotência ponta a ponta em depósitos e saques para evitar crédito/débito duplicado.",
-        "Atomicidade e consistência transacional com controle explícito de concorrência.",
-        "Integrações resilientes com múltiplos PSPs.",
+        "Idempotência em cada depósito e saque, para que um pedido repetido não gere crédito ou débito em dobro.",
+        "Controle de concorrência para que pedidos simultâneos sobre o mesmo saldo sejam aplicados um de cada vez.",
+        "Integração com vários provedores de pagamento, tratando demora e falha de resposta sem perder o estado da transação.",
       ],
       en: [
-        "End-to-end idempotency on deposits and withdrawals to avoid double credit/debit.",
-        "Atomicity and transactional consistency with explicit concurrency control.",
-        "Resilient integrations with multiple PSPs.",
+        "Idempotency on every deposit and withdrawal, so a retried request never credits or debits twice.",
+        "Concurrency control so simultaneous requests on the same balance are applied one at a time.",
+        "Integration with several payment providers, handling slow or failed responses without losing the transaction's state.",
       ],
     },
     stack: ["PHP/Laravel", "MySQL", "Redis", "Kafka", "DynamoDB", "AWS"],
@@ -232,14 +232,14 @@ export const caseStudies: {
     },
     solution: {
       pt: [
-        "Registry + factory com configuração por tenant (Legitimuz, Serasa, Pay2Free).",
-        "Fluxos de verificação interativa e motor de risco.",
-        "Webhooks confiáveis: outbox, backoff, deduplicação e HMAC-SHA256.",
+        "Um ponto único para escolher o provedor de cada operadora (Legitimuz, Serasa, Pay2Free), configurado por operadora.",
+        "Fluxos de verificação interativa e um motor de regras de risco.",
+        "Avisos de resultado para as operadoras com garantia de entrega única (outbox, novas tentativas e assinatura HMAC).",
       ],
       en: [
-        "Registry + factory with per-tenant configuration (Legitimuz, Serasa, Pay2Free).",
-        "Interactive verification flows and a risk engine.",
-        "Reliable webhooks: outbox, backoff, deduplication and HMAC-SHA256.",
+        "A single place that picks each operator's provider (Legitimuz, Serasa, Pay2Free), configured per operator.",
+        "Interactive verification flows and a risk-rules engine.",
+        "Result notifications to operators with exactly-once delivery (outbox, retries and HMAC signing).",
       ],
     },
     stack: ["Go", "PostgreSQL", "MongoDB", "Redis", "Docker"],
@@ -251,7 +251,7 @@ export const caseStudies: {
       en: "Faster KPI dashboards",
     },
     problem: {
-      pt: "Consultas analíticas pesadas deixavam lentos os dashboards usados pelas operadoras.",
+      pt: "Consultas analíticas pesadas deixavam lentos os dashboards que as operadoras usam no dia a dia.",
       en: "Heavy analytical queries were slowing down the dashboards operators rely on.",
     },
     solution: {
@@ -317,15 +317,15 @@ export const experience: {
     bullets: {
       pt: [
         "Back-end de plataforma B2B de iGaming multi-tenant que atende dezenas de operadoras independentes.",
-        "Fluxos financeiros críticos — carteira, depósitos, saques e PSPs — com foco em race conditions, atomicidade, idempotência e consistência.",
-        "Microserviço de KYC em Go, multi-tenant e multi-provider, com motor de risco e webhooks confiáveis.",
+        "Carteira, depósitos, saques e integração com provedores de pagamento, garantindo que pedidos repetidos ou simultâneos não deixem saldo errado.",
+        "Microserviço de verificação de identidade (KYC) em Go, com um provedor diferente por operadora, regras de risco e avisos de resultado com entrega garantida.",
         "Otimização de analytics no Apache Pinot com roteamento entre Pinot, Databricks e MySQL.",
         "Sustentação: investigação de incidentes, correção de bugs e novas features do requisito à entrega.",
       ],
       en: [
         "Back-end of a multi-tenant B2B iGaming platform serving dozens of independent operators.",
-        "Critical money flows — wallet, deposits, withdrawals and PSPs — focused on race conditions, atomicity, idempotency and consistency.",
-        "Multi-tenant, multi-provider KYC microservice in Go, with a risk engine and reliable webhooks.",
+        "Wallet, deposits, withdrawals and payment-provider integrations, making sure retried or simultaneous requests never leave a wrong balance.",
+        "Identity verification (KYC) microservice in Go, with a different provider per operator, risk rules and guaranteed-delivery result notifications.",
         "Analytics optimization on Apache Pinot with routing across Pinot, Databricks and MySQL.",
         "Production support: incident investigation, bug fixing and new features from requirements to delivery.",
       ],
@@ -398,12 +398,12 @@ export const experience: {
       pt: [
         "Validação, verificação e compensação de transações bancárias via TED e PIX em time de microsserviços.",
         "IAM interno: autenticação JWT, hierarquia de roles, permissões granulares e middleware de acesso.",
-        "Clean Architecture, SOLID e testes unitários e de integração.",
+        "Código organizado em camadas (Clean Architecture), com testes unitários e de integração.",
       ],
       en: [
         "Validation, verification and clearing of TED and PIX bank transactions in a microservices team.",
         "Internal IAM: JWT auth, role hierarchy, granular permissions and access middleware.",
-        "Clean Architecture, SOLID, and unit and integration tests.",
+        "Layered code (Clean Architecture) with unit and integration tests.",
       ],
     },
   },

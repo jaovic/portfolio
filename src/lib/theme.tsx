@@ -33,5 +33,5 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
 export const useTheme = () => useContext(Ctx);
 
-/** Runs before hydration to set the theme attribute and avoid a flash. */
-export const themeScript = `(function(){try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme', t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+/** Runs before hydration: marks JS as on and sets the theme attribute to avoid a flash. */
+export const themeScript = `(function(){document.documentElement.setAttribute('data-js','');try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme', t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
